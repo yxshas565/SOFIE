@@ -4,6 +4,8 @@
 #include "SOFIE/operators/ROperator_ALPAKA.hxx"
 #include "SOFIE/RModel.hxx"
 #include "SOFIE/utils/SOFIE_common.hxx"
+#include <iomanip>
+#include <limits>
 #include <sstream>
 #include <string>
 
@@ -191,7 +193,9 @@ public:
          op += ",\nsofie_strided_layout<" + std::to_string(fRank) + "> const layoutX";
       op += ",\nstd::size_t const axesLength) const {\n\n";
 
-      std::string eps = std::to_string(fAttrEpsilon);
+      std::ostringstream epsStream;
+      epsStream << std::setprecision(std::numeric_limits<float>::max_digits10) << fAttrEpsilon;
+      std::string eps = epsStream.str();
       std::string nl  = fNormLength;
 
       if (canParallel) {
